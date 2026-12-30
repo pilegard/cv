@@ -1,24 +1,20 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat&family=Roboto:wght@400;500&display=swap");
 
-/* Main text */
+/* Main text*/
 body {
   font-family: "Roboto", sans-serif;
-  font-weight: 400;
-  line-height: 1.2;
+  line-height: 1.3;
   color: #444;
 }
 
-/* Bold text */
-strong,
-b {
-  font-weight: 700;
-}
-
-/* Header fonts */
-h1 {
+strong, b {
   font-weight: 500;
 }
 
+/* Header font */
+h1 {
+  font-weight: 500;
+},
 h2,
 h3 {
   font-family: "Roboto", sans-serif;
@@ -26,27 +22,28 @@ h3 {
   color: #000;
 }
 
-/* Links */
+/* unvisited link */
 a:link {
   color: #182B49;
 }
 
+/* visited link */
 a:visited {
   color: #182B49;
 }
 
+/* mouse over link */
 a:hover {
   color: #444;
 }
 
-/* Page numbers */
+/*Add page number to the bottom left of the left and right pages */
 @page :left {
   @bottom-right {
     font-size: 0.7rem;
     content: counter(page);
   }
 }
-
 @page :right {
   @bottom-right {
     font-size: 0.7rem;
@@ -54,60 +51,39 @@ a:hover {
   }
 }
 
-/* Superscripts in PDF */
+/* When in PDF export mode make sure superscripts are nice and small and italic */
 sup {
   font-size: 0.45rem;
   font-style: italic;
 }
 
-/* Page margins */
+/* Avoid the breaking within a section */
+/*   .blocks {
+  break-inside: avoid;
+} */
+
 * {
-  --pagedjs-margin-right: 0.5in;
-  --pagedjs-margin-left: 0.5in;
+  /* Override default right margin for sidebar*/
+  --pagedjs-margin-right: .5in;
+  --pagedjs-margin-left: .5in;
 }
 
-/* Main sizing variables */
+/* Customize some of the sizing variables */
 :root {
-  --sidebar-width: 11rem;
-  --sidebar-background-color: #ffffff;
-  --sidebar-horizontal-padding: -0.2in;
-  --decorator-outer-dim: 10px;
-  --decorator-border: 2px solid #cbcfd2;
-  --main-width: 7in;
+  --sidebar-width: 11rem; /* Sidebar width  */
+  --sidebar-background-color: #ffffff; /* Sidebar color */
+  --sidebar-horizontal-padding: -.2in; /* Reduce sidebar padding */
+  --decorator-outer-dim: 10px; /* Make position deliniating circles larger */
+  --decorator-border: 2px solid #cbcfd2; /* Timeline color*/
+  --main-width: 7in; /* Main content width*/
 }
 
-/* Align dates visually with entry titles */
-.date {
-  position: relative;
-  top: -0.20rem;
+.details .place {
+  margin-top: 0.25rem;
 }
 
-/* Tighten spacing inside normal CV entries */
 .main-block:not(.concise) .details div {
   padding-top: 0.005rem;
-  margin-top: 0.09in;
-  margin-bottom: 0.05in;
-}
-
-/* Reduce spacing when an entry has no place/location */
-.main-block:not(.concise)
-.details header:not(:has(.place)):not(:has(.location)) + div {
-  margin-top: 0.02in;
-}
-
-/* Tighten spacing above place/location lines */
-.details .place {
-  margin-top: 0.1rem;
-}
-
-/* Tighten spacing for lists */
-#main ul {
-  margin-top: 0.04in;
-  margin-bottom: 0.04in;
-}
-
-#main li {
-  margin-bottom: 0.01in;
 }
 
 /* Center uncentered icons */
@@ -115,39 +91,68 @@ sup {
   margin-left: -1px;
 }
 
-/* Number links at the bottom */
+/* When we have links at bottom in a list make sure they actually are numbered */
 #links li {
   list-style-type: decimal;
 }
 
-/* Remove pseudo-bullets from aside */
+/* Dont put the little fake list point in front of links */
 .aside li::before {
-  content: none;
+  display: none;
 }
 
-/* Move aside lists closer to the start */
+/* Move closer to start and up towards header */
 .aside ul {
   padding-left: 1rem;
 }
 
-/* Sidebar formatting */
+.aside li::before {
+  position: relative;
+  margin-left: -4.25pt;
+  content: "• ";
+}
+
+/* Make sure elements in aside are centered and have a nice small text */
 .aside {
   width: calc(var(--sidebar-width) + 9px);
   line-height: 1.2;
   font-size: 0.75rem;
-  margin-top: -0.35in;
+  margin-top: -.35in; /* Move contact info vertically */
 }
 
-/* Timeline dot color */
+/* color of circle marking each entry */
 .decorator::after {
   background-color: #182B49;
 }
 
-/* Sections without timelines */
+/* Remove the fake bullets from lists */
+.aside li::before {
+  content: auto;
+}
+
+
+/* When the class no-timeline is added we remove the after psuedo element from the header... */
+
+/* Removes the psuedo element on h2 tags for this section */
 .section.no-timeline h2::after {
   content: none;
 }
 
+/* Without adding padding the content is all up on the title */
 .section.no-timeline h2 {
-  padding-bottom: 0.4rem;
+  padding-bottom: 1rem;
+}
+
+/* Add styles for little cards  */
+.info-card{
+  width: 220px;
+  float: left;
+  padding: 0.5rem;
+  margin: 0.5rem;
+  box-shadow: 1px 1px 4px black;
+}
+
+/* Leave a gap between section icons and timeline */
+.main-block > h2::after {
+  clip-path: inset(5px 0 0 0);
 }
